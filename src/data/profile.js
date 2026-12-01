@@ -6,6 +6,6 @@ export const profile = {
   githubUrl: 'https://github.com/sohailalam001',
   // Add the verified profile URL and contact address when Sohail supplies them.
   linkedinUrl: null,
-  email: null,
+  email: 'sohailalam9310@gmail.com',
   resumePath: '/resume.pdf',
 };
