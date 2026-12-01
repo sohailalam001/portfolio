@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" fill="none">
+  <defs>
+    <style>
+      @keyframes inkReveal {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+      }
+      .ink-code { animation: inkReveal 2.2s cubic-bezier(.2,.7,.2,1) .15s both; }
+      .ink-devops { animation: inkReveal 2.4s cubic-bezier(.2,.7,.2,1) .5s both; }
+      .ink-reset { animation: inkReveal 2s cubic-bezier(.2,.7,.2,1) .9s both; }
+      @media (prefers-reduced-motion: reduce) {
+        .ink-code, .ink-devops, .ink-reset { animation: none; }
+      }
+    </style>
+    <linearGradient id="ground" x1="0" y1="0" x2="1600" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F4"/>
+      <stop offset=".52" stop-color="#ECECEB"/>
+      <stop offset="1" stop-color="#F2F2F0"/>
+    </linearGradient>
+    <radialGradient id="bronze" cx="0" cy="0" r="1" gradientTransform="matrix(680 360 -430 812 1310 120)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#967752" stop-opacity=".075"/>
+      <stop offset="1" stop-color="#967752" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0" cy="0" r="1" gradientTransform="matrix(720 490 -560 822 80 850)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#333333" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#333333" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain-lines" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 47.5H48" stroke="#242424" stroke-opacity=".025"/>
+    </pattern>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h1600v1200H0z"/>
+  <path fill="url(#bronze)" d="M0 0h1600v1200H0z"/>
+  <path fill="url(#shade)" d="M0 0h1600v1200H0z"/>
+  <path fill="url(#grain-lines)" d="M0 0h1600v1200H0z"/>
+  <g stroke="#343434" stroke-opacity=".09">
+    <circle cx="1500" cy="80" r="210"/>
+    <circle cx="1500" cy="80" r="244"/>
+    <circle cx="1500" cy="80" r="278"/>
+    <path d="M0 790c270-200 425-195 605-40s340 177 505 38"/>
+    <path d="M0 832c270-200 425-195 605-40s340 177 505 38"/>
+    <path d="M0 874c270-200 425-195 605-40s340 177 505 38"/>
+  </g>
+  <g fill="#242424" font-family="Yu Mincho, Hiragino Mincho ProN, Noto Serif JP, MS PMincho, serif" font-weight="400">
+    <text class="ink-code" x="82" y="520" font-size="250" letter-spacing=".08em" opacity=".075">コード</text>
+    <text class="ink-devops" x="152" y="850" font-size="174" letter-spacing=".12em" opacity=".055">開発運用</text>
+  </g>
+  <text class="ink-reset" x="1432" y="300" fill="#806143" font-family="Yu Mincho, Hiragino Mincho ProN, Noto Serif JP, MS PMincho, serif" font-size="54" letter-spacing=".12em" opacity=".7" writing-mode="vertical-rl">制限リセット</text>
+</svg>

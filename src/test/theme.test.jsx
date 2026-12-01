@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App.jsx';
 
@@ -16,9 +16,17 @@ describe('theme engine', () => {
     render(<App />);
 
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toHaveAttribute(
+    expect(document.querySelector('.navbar-desktop-theme')).toHaveAttribute(
+      'aria-label',
+      'Switch to light mode',
+    );
+    expect(document.querySelector('.navbar-desktop-theme')).toHaveAttribute(
       'aria-pressed',
       'true',
+    );
+    expect(document.querySelector('.navbar-desktop-theme svg')).toHaveAttribute(
+      'data-icon',
+      'lightbulb',
     );
   });
 
@@ -26,7 +34,7 @@ describe('theme engine', () => {
     const firstRender = render(<App />);
 
     expect(document.documentElement).toHaveAttribute('data-theme', 'light');
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    fireEvent.click(document.querySelector('.navbar-desktop-theme'));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
     expect(window.localStorage.getItem('sohail-portfolio-theme')).toBe('dark');
 
@@ -34,7 +42,11 @@ describe('theme engine', () => {
     render(<App />);
 
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toHaveAttribute(
+    expect(document.querySelector('.navbar-desktop-theme')).toHaveAttribute(
+      'aria-label',
+      'Switch to light mode',
+    );
+    expect(document.querySelector('.navbar-desktop-theme')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -50,7 +62,7 @@ describe('theme engine', () => {
 
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    fireEvent.click(document.querySelector('.navbar-desktop-theme'));
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
   });
 });

@@ -35,7 +35,7 @@ describe('portfolio sections', () => {
       </>,
     );
 
-    expect(screen.getByRole('region', { name: 'Frontend, backend, and the work between them.' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'I work across the whole stack.' })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
       'rel',

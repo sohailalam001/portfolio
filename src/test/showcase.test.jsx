@@ -37,6 +37,13 @@ describe('portfolio showcase', () => {
     render(<ProjectsBento />);
 
     expect(screen.getByRole('heading', { name: 'DevSprint' })).toBeInTheDocument();
+    expect(screen.getByRole('img', {
+      name: 'DevSprint homepage with course paths and a learning dashboard preview.',
+    })).toHaveAttribute('src', '/images/devsprint-home.webp');
+    expect(screen.getByRole('link', { name: 'Open DevSprint live website' })).toHaveAttribute(
+      'rel',
+      'noopener noreferrer',
+    );
     for (const detail of [
       'React',
       'Vite',

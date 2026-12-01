@@ -1,21 +1,31 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #F7F7F5;
+  --color-bg: #F2F2F2;
   --color-surface: #FFFFFF;
-  --color-surface-raised: #FFFFFF;
-  --color-text: #17191C;
-  --color-text-muted: #62666D;
-  --color-border: #E3E4E1;
-  --color-accent: #315C4A;
-  --color-accent-hover: #244837;
+  --color-surface-raised: #E9E9E9;
+  --color-text: #171717;
+  --color-text-muted: #707070;
+  --color-border: #D8D8D8;
+  --color-accent: #292929;
+  --color-accent-hover: #111111;
   --color-accent-contrast: #FFFFFF;
-  --color-focus: #2457D6;
+  --color-traditional-accent: #765B3E;
+  --color-focus: #292929;
   --color-error: #A12D2D;
-  --color-success: #246544;
+  --color-success: #555555;
+  --page-backdrop: url('/assets/samurai-ink-background.jpeg');
+  --page-backdrop-size: 145vw auto;
+  --page-backdrop-position: 62% top;
+  --tile-surface: rgb(255 255 255 / 76%);
+  --tile-border: rgb(255 255 255 / 78%);
+  --tile-filter: blur(8px) saturate(116%);
+  --tile-inset: inset 0 1px 0 rgb(255 255 255 / 88%);
+  --tile-shadow: 0 18px 48px -34px rgb(0 0 0 / 32%), 0 2px 5px rgb(0 0 0 / 4%);
 
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
+  --font-serif: "Yu Mincho", "Noto Serif JP", Georgia, "Times New Roman", serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -61,20 +71,29 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0B0D10;
-  --color-surface: #13171C;
-  --color-surface-raised: #191E24;
-  --color-text: #F2F3F1;
-  --color-text-muted: #A6ADB5;
-  --color-border: #2B3138;
-  --color-accent: #9BC6AE;
-  --color-accent-hover: #B7D9C5;
-  --color-accent-contrast: #0B0D10;
-  --color-focus: #A8C7FF;
+  --color-bg: #090A0B;
+  --color-surface: #151718;
+  --color-surface-raised: #222526;
+  --color-text: #F7F7F7;
+  --color-text-muted: #C2C5C5;
+  --color-border: #4A4E4F;
+  --color-accent: #E6E7E7;
+  --color-accent-hover: #FFFFFF;
+  --color-accent-contrast: #090A0B;
+  --color-traditional-accent: #C2A47D;
+  --color-focus: #FFFFFF;
   --color-error: #FF9B9B;
-  --color-success: #9FD6B4;
-  --glass-bg: rgb(19 23 28 / 78%);
-  --glass-bg-fallback: rgb(19 23 28 / 98%);
-  --glass-border: rgb(255 255 255 / 12%);
+  --color-success: #D0D3D3;
+  --page-backdrop: url('/assets/portfolio-backdrop.svg');
+  --page-backdrop-size: cover;
+  --page-backdrop-position: center top;
+  --tile-surface: rgb(20 22 23 / 80%);
+  --tile-border: rgb(255 255 255 / 18%);
+  --tile-filter: blur(8px) saturate(116%);
+  --tile-inset: inset 0 1px 0 rgb(255 255 255 / 9%);
+  --tile-shadow: 0 24px 58px -34px rgb(0 0 0 / 82%), 0 2px 6px rgb(0 0 0 / 24%);
+  --glass-bg: rgb(21 23 24 / 92%);
+  --glass-bg-fallback: rgb(21 23 24 / 99%);
+  --glass-border: rgb(255 255 255 / 24%);
   --glass-shadow: 0 12px 40px rgb(0 0 0 / 30%);
 }

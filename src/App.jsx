@@ -9,6 +9,7 @@ import AboutBento from './components/AboutBento.jsx';
 import ContactBento from './components/ContactBento.jsx';
 import FaqBento from './components/FaqBento.jsx';
 import Footer from './components/Footer.jsx';
+import BackdropTypography from './components/BackdropTypography.jsx';
 import { useTheme } from './hooks/useTheme.js';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
 
   return (
     <>
+      <BackdropTypography />
       <Navbar onThemeToggle={toggleTheme} theme={theme} />
       <main className="app-main page-shell" id="top">
         <HeroBento />

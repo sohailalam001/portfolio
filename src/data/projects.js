@@ -2,7 +2,7 @@ export const featuredProject = {
   id: 'devsprint',
   title: 'DevSprint',
   summary:
-    'A full-stack application pairing a React and Vite client with a Node.js and Express backend, backed by MongoDB Atlas.',
+    'A coding-learning platform for short lessons, guided course paths, and daily programming challenges, built with React, Node.js, Express, and MongoDB Atlas.',
   technologies: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB Atlas'],
   highlights: [
     'Google OAuth authentication',
@@ -11,7 +11,8 @@ export const featuredProject = {
   ],
   liveUrl: 'https://devsprintcode.vercel.app',
   sourceUrl: null,
-  image: null,
+  image: '/images/devsprint-home.webp',
+  imageAlt: 'DevSprint homepage with course paths and a learning dashboard preview.',
   status: 'published',
 };
 

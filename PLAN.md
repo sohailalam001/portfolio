@@ -169,8 +169,9 @@ Floating navbar glass: `background: var(--glass-bg)`, `border: 1px solid var(--g
 
 ### Floating Liquid Glass Navbar
 
-- Desktop: compact floating pill centered near the top, within the content width; wordmark/name at left, section anchors in the middle, theme toggle and one clear contact action at right.
-- Mobile: smaller floating bar with name/mark, theme toggle, and accessible menu button; expanded menu presents the same anchors and closes on selection/Escape. No hover-only controls.
+- Keep the primary navigation intentionally short: `Work`, `Services`, `About`, and `Contact`. Architecture, Stack, Tools, and FAQ remain discoverable from the page content and are omitted from the top-level navbar to prevent crowding.
+- Desktop: a wide floating pill centered near the top (up to `70rem`), with wordmark/name on the left, four section anchors centered in the middle, and the theme control plus one `Let's Talk` action aligned at the right edge.
+- Tablet and mobile: switch to a compact floating bar before the desktop links run out of space; show name/mark, a clear contact action, and accessible menu button. The expanded menu presents the same four anchors plus theme control and closes on selection/Escape. No hover-only controls.
 - Anchor targets have scroll offset for the fixed bar. Active section indication is subtle and does not replace link labels.
 
 ### Hero Bento
@@ -215,6 +216,13 @@ Floating navbar glass: `background: var(--glass-bg)`, `border: 1px solid var(--g
 - Labels are persistent (not placeholder-only); announce errors/status to assistive technology. Submit to same-origin `/api/contact`. Never expose mail credentials in browser code.
 
 Across all sections, use a CSS grid that collapses cleanly at tablet/mobile widths, avoid horizontal overflow, keep a logical reading order in the DOM, and use semantic landmarks and one page-level `h1`.
+
+### Responsive engineering is continuous
+
+- Responsiveness is a requirement in every milestone, not a final polish pass. Any component or style change must be checked at narrow mobile (320px), common mobile (375–430px), tablet (768px), compact laptop (1024px), desktop (1440px), and wide desktop (1920px) widths where applicable.
+- At each milestone, verify no horizontal page overflow, clipped text/actions, overlapping navbar controls, inaccessible off-screen menus, broken grid order, or undersized touch targets. Check portrait and landscape behavior for navigation and dense cards.
+- Use content-driven breakpoints: switch the navbar to its compact menu before its links/actions collide; avoid duplicate conflicting breakpoint rules and viewport-width sizing that causes edge overflow. Keep grids at one column on narrow phones, then add columns only when cards have enough readable width.
+- Include responsive regressions in component tests where behavior is testable, and complete a browser viewport review at each milestone. Record any known responsive limitation in the milestone report rather than deferring it silently.
 
 ## 4. Security & Hardening Architecture
 
@@ -275,16 +283,16 @@ Use Vitest with `@testing-library/react`, `@testing-library/user-event`, `@testi
 - `spam-protection.test.js`: API handler rejects filled honeypot, malformed/oversized payloads, bad origin/content type, and rate-limited requests; limiter failure blocks delivery; valid submissions call delivery without returning secrets. Mock limiter and delivery adapters.
 - `clipboard.test.jsx`: copy action writes the intended address/text, success/failure feedback is accessible, and unavailable clipboard APIs degrade gracefully.
 
-Quality gate for each milestone: ESLint must report zero errors and warnings; tests relevant to that milestone pass; `npm run build` completes with zero warnings. Add explicit package scripts for `lint`, `test`, and `build` when package setup is approved. Review the production bundle for leaked environment values and browser console errors before release. No milestone is considered complete until its listed checks and manual responsive/keyboard review pass.
+Quality gate for each milestone: ESLint must report zero errors and warnings; tests relevant to that milestone pass; `npm run build` completes with zero warnings. Add explicit package scripts for `lint`, `test`, and `build` when package setup is approved. Review the production bundle for leaked environment values and browser console errors before release. No milestone is considered complete until its listed checks, manual responsive review at the viewport widths above, and keyboard review pass.
 
 ## 6. Phased Execution Roadmap (Milestones 1–5)
 
 Each milestone is a small review point. After approval of this plan, implement only Milestone 1, report changed files and verification, then wait for approval to proceed to the next milestone.
 
-1. **Foundation and project shell:** Confirm available content/assets and deployment assumptions; initialize Vite + React JavaScript, scripts, ESLint, Vitest/testing-library, architecture directories, CSS tokens/reset, and a minimal responsive app shell. Verify lint, initial tests, and warning-free production build.
-2. **Content model and core portfolio layout:** Add data-only modules and build navbar, hero, DevSprint feature, secondary projects, services, skills, and about sections. Use verified content only. Check desktop/tablet/mobile layout, semantic structure, and safe-link behavior.
-3. **Themes and interaction polish:** Implement persistent light/dark theme, accessible mobile navigation, reduced-motion behavior, focus states, and clipboard interaction. Run theme, accessibility, and clipboard tests plus responsive keyboard review.
-4. **Contact and security hardening:** Implement validated accessible form, same-origin serverless handler, honeypot, persistent server-side rate limiting, secure delivery configuration, URL safety, `SECURITY.md`, `.gitignore`, and `vercel.json`. Test rejection paths and confirm no secrets enter client bundle.
-5. **Release readiness:** Run the full suite, ESLint with zero warnings, and production build with zero warnings; inspect bundle and headers, exercise production preview, verify deployment configuration and content approval, and document launch/rollback steps. Deploy only after Sohail approves the reviewed release candidate.
+1. **Foundation and project shell:** Confirm available content/assets and deployment assumptions; initialize Vite + React JavaScript, scripts, ESLint, Vitest/testing-library, architecture directories, CSS tokens/reset, and a minimal responsive app shell. Check the shell at mobile, tablet, and desktop sizes; verify lint, initial tests, and warning-free production build.
+2. **Content model and core portfolio layout:** Add data-only modules and build the compact navbar, hero, DevSprint feature, secondary projects, services, skills, and about sections. Use verified content only. Review each section at the defined viewport widths while building; check semantic structure and safe-link behavior.
+3. **Themes and interaction polish:** Implement persistent light/dark theme, accessible mobile navigation, reduced-motion behavior, focus states, and clipboard interaction. Run theme, accessibility, and clipboard tests plus responsive keyboard review in both themes.
+4. **Contact and security hardening:** Implement validated accessible form, same-origin serverless handler, honeypot, persistent server-side rate limiting, secure delivery configuration, URL safety, `SECURITY.md`, `.gitignore`, and `vercel.json`. Check that form labels, errors, buttons, and layout remain usable on mobile and desktop. Test rejection paths and confirm no secrets enter client bundle.
+5. **Release readiness:** Run the full suite, ESLint with zero warnings, and production build with zero warnings; inspect bundle and headers, exercise production preview at mobile/tablet/desktop widths, verify deployment configuration and content approval, and document launch/rollback steps. Deploy only after Sohail approves the reviewed release candidate.
 
 **Approval checkpoint:** Review this blueprint and provide corrections or approval. No application files or packages are to be created until the plan is approved.

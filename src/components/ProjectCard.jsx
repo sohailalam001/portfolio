@@ -47,13 +47,44 @@ function ProjectCard({ project, featured = false }) {
       </div>
 
       {featured && (
-        <div aria-hidden="true" className="project-visual">
-          <span className="project-visual-label">Project stack</span>
-          <strong>DevSprint</strong>
-          <span className="project-visual-stack">React <i /> Vite</span>
-          <span className="project-visual-stack">Node.js <i /> Express</span>
-          <span className="project-visual-stack">MongoDB Atlas</span>
-        </div>
+        <figure className={`project-visual${project.image ? ' project-visual-image' : ''}`}>
+          {project.image ? (
+            <>
+              {liveLink ? (
+                <a
+                  {...liveLink}
+                  aria-label={`Open ${project.title} live website`}
+                  className="project-visual-image-link"
+                >
+                  <img
+                    alt={project.imageAlt || `${project.title} homepage`}
+                    decoding="async"
+                    loading="lazy"
+                    src={project.image}
+                  />
+                </a>
+              ) : (
+                <img
+                  alt={project.imageAlt || `${project.title} homepage`}
+                  decoding="async"
+                  loading="lazy"
+                  src={project.image}
+                />
+              )}
+              <figcaption className="project-visual-caption">
+                DevSprint · Live product interface
+              </figcaption>
+            </>
+          ) : (
+            <div aria-hidden="true" className="project-visual-stack-fallback">
+              <span className="project-visual-label">Project stack</span>
+              <strong>{project.title}</strong>
+              {(project.technologies || []).slice(0, 3).map((technology) => (
+                <span className="project-visual-stack" key={technology}>{technology}</span>
+              ))}
+            </div>
+          )}
+        </figure>
       )}
     </article>
   );
