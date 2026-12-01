@@ -7,8 +7,11 @@ describe('application scaffold', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Sohail Alam' }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'I build web experiences from interface to server.',
+      }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Full-Stack Developer')).toBeInTheDocument();
+    expect(screen.getAllByText('Full-Stack Web Developer').length).toBeGreaterThan(0);
   });
 });

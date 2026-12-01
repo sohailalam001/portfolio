@@ -1,4 +1,6 @@
 import Navbar from './components/Navbar.jsx';
+import HeroBento from './components/HeroBento.jsx';
+import ProjectsBento from './components/ProjectsBento.jsx';
 import { useTheme } from './hooks/useTheme.js';
 
 function App() {
@@ -8,10 +10,8 @@ function App() {
     <>
       <Navbar onThemeToggle={toggleTheme} theme={theme} />
       <main className="app-main page-shell" id="top">
-        <section aria-labelledby="intro-heading" className="app-intro">
-          <h1 id="intro-heading">Sohail Alam</h1>
-          <p>Full-Stack Developer</p>
-        </section>
+        <HeroBento />
+        <ProjectsBento />
       </main>
     </>
   );
