@@ -1,4 +1,5 @@
-:root {
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
   --color-bg: #F7F7F5;
   --color-surface: #FFFFFF;
@@ -7,6 +8,7 @@
   --color-text-muted: #62666D;
   --color-border: #E3E4E1;
   --color-accent: #315C4A;
+  --color-accent-hover: #244837;
   --color-accent-contrast: #FFFFFF;
   --color-focus: #2457D6;
   --color-error: #A12D2D;
@@ -48,9 +50,13 @@
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
 
   --glass-bg: rgb(255 255 255 / 76%);
+  --glass-bg-fallback: rgb(255 255 255 / 96%);
   --glass-border: rgb(255 255 255 / 78%);
   --glass-shadow: 0 12px 40px rgb(20 25 30 / 10%);
   --glass-blur: saturate(155%) blur(18px);
+
+  --motion-fast: 140ms ease;
+  --motion-standard: 220ms ease;
 }
 
 [data-theme="dark"] {
@@ -62,11 +68,13 @@
   --color-text-muted: #A6ADB5;
   --color-border: #2B3138;
   --color-accent: #9BC6AE;
+  --color-accent-hover: #B7D9C5;
   --color-accent-contrast: #0B0D10;
   --color-focus: #A8C7FF;
   --color-error: #FF9B9B;
   --color-success: #9FD6B4;
   --glass-bg: rgb(19 23 28 / 78%);
+  --glass-bg-fallback: rgb(19 23 28 / 98%);
   --glass-border: rgb(255 255 255 / 12%);
   --glass-shadow: 0 12px 40px rgb(0 0 0 / 30%);
 }
