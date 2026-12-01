@@ -18,9 +18,12 @@ describe('Navbar', () => {
 
     for (const [label, target] of [
       ['Work', '#work'],
+      ['Architecture', '#architecture'],
       ['Services', '#services'],
       ['Stack', '#stack'],
+      ['Tools', '#tools'],
       ['About', '#about'],
+      ['FAQ', '#faq'],
       ['Contact', '#contact'],
     ]) {
       expect(screen.getByRole('link', { name: label })).toHaveAttribute(

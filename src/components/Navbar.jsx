@@ -3,9 +3,12 @@ import ThemeToggle from './ThemeToggle.jsx';
 
 const sectionLinks = [
   { label: 'Work', href: '#work' },
+  { label: 'Architecture', href: '#architecture' },
   { label: 'Services', href: '#services' },
   { label: 'Stack', href: '#stack' },
+  { label: 'Tools', href: '#tools' },
   { label: 'About', href: '#about' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
 

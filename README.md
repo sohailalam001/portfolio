@@ -2,6 +2,8 @@
 
 A responsive, single-page portfolio built with Vite and React. The interface uses a restrained bento layout, a floating translucent navigation bar, and persistent light/dark themes. Portfolio content is kept in plain JavaScript data modules so facts can be reviewed and updated independently of presentation.
 
+The page also includes an interactive DevSprint request-flow diagram, an FAQ, and three no-login browser utilities. JSON formatting, password generation, and text counting run locally in the browser; the password tool uses `window.crypto.getRandomValues()` and does not send generated values to a server.
+
 ## Requirements
 
 - Node.js 20.19+ or 22.12+ (Vite 7 requirement)
@@ -34,6 +36,8 @@ src/utils/                    URL and contact input validation helpers
 
 `src/App.jsx` composes the page. Components import data; `src/data/` modules remain UI-independent. Add or update portfolio content in `profile.js`, `projects.js`, `services.js`, and `skills.js`. Verify all claims and links before publishing. Secondary project records marked `draft` stay hidden until verified details are supplied.
 
+Update browser utility labels and descriptions in `src/data/tools.js`, and FAQ copy in `src/data/faq.js`. The request-flow diagram and engineering notes are presented in `src/components/ArchitectureBento.jsx`.
+
 ## Security controls
 
 - `src/utils/url.js` permits HTTPS external URLs and safe root-relative URLs only. External links open with `rel="noopener noreferrer"`.
@@ -50,7 +54,7 @@ Copy `.env.example` for local server-side development and set real values only i
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_ORIGIN` | Exact production HTTPS origin allowed to submit the form. |
+| `SITE_ORIGIN` | Exact production HTTPS origin allowed to submit the form (`https://sohailalam.vercel.app`). |
 | `RESEND_API_KEY` | Resend server API credential. |
 | `CONTACT_FROM` | Sender identity verified with Resend. |
 | `CONTACT_RECIPIENT` | Destination inbox (currently the supplied public email). |
@@ -73,7 +77,7 @@ Vitest runs in jsdom. Tests cover theme persistence, navbar behavior, section re
 
 1. Import the repository into Vercel and select the Vite framework preset. The build command is `npm run build` and output directory is `dist`.
 2. Add the six server-side variables above in Vercel's encrypted environment settings. Never prefix secrets with `VITE_`.
-3. Set `SITE_ORIGIN` to the final HTTPS portfolio origin. Update `public/robots.txt` and `public/sitemap.xml` to that same canonical origin; both currently contain the explicit `https://example.com` placeholder because a production portfolio domain has not been supplied.
+3. Set `SITE_ORIGIN` to `https://sohailalam.vercel.app` for production. Canonical metadata, robots, and sitemap use this same origin.
 4. Configure a Resend verified sender and an Upstash Redis REST database. The contact API intentionally returns 503 and sends nothing when the persistent limiter is unavailable.
 5. Verify response headers and contact behavior in a Vercel preview and production deployment. Check the final CSP against actual assets before adding any host or directive.
 6. Before release, replace `public/resume.pdf` with Sohail's approved resume and check every published content claim and link.

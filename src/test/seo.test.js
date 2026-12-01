@@ -10,8 +10,11 @@ describe('search metadata', () => {
     );
 
     expect(html).toContain('name="description"');
+    expect(html).toContain('<link rel="canonical" href="https://sohailalam.vercel.app/" />');
     expect(html).toContain('property="og:title"');
     expect(html).toContain('property="og:description"');
+    expect(html).toContain('property="og:url" content="https://sohailalam.vercel.app/"');
+    expect(html).not.toContain('example.com');
     expect(structuredData).not.toBeNull();
     expect(JSON.parse(structuredData[1])).toMatchObject({
       '@type': 'Person',
@@ -20,13 +23,13 @@ describe('search metadata', () => {
     });
   });
 
-  it('ships parseable robots and sitemap files with an explicit domain placeholder', async () => {
+  it('ships parseable robots and sitemap files with the production domain', async () => {
     const robots = await readFile(join(process.cwd(), 'public/robots.txt'), 'utf8');
     const sitemap = await readFile(join(process.cwd(), 'public/sitemap.xml'), 'utf8');
 
     expect(robots).toContain('User-agent: *');
-    expect(robots).toContain('Sitemap: https://example.com/sitemap.xml');
-    expect(sitemap).toContain('<loc>https://example.com/</loc>');
+    expect(robots).toContain('Sitemap: https://sohailalam.vercel.app/sitemap.xml');
+    expect(sitemap).toContain('<loc>https://sohailalam.vercel.app/</loc>');
     expect(sitemap.trim()).toMatch(/^<\?xml[\s\S]*<\/urlset>$/);
   });
 });
