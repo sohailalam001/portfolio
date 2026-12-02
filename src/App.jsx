@@ -1,36 +1,83 @@
 import Navbar from './components/Navbar.jsx';
-import HeroBento from './components/HeroBento.jsx';
-import ProjectsBento from './components/ProjectsBento.jsx';
-import ArchitectureBento from './components/ArchitectureBento.jsx';
-import ServicesBento from './components/ServicesBento.jsx';
-import StackBento from './components/StackBento.jsx';
-import ToolsBento from './components/ToolsBento.jsx';
-import AboutBento from './components/AboutBento.jsx';
-import ContactBento from './components/ContactBento.jsx';
-import FaqBento from './components/FaqBento.jsx';
-import Footer from './components/Footer.jsx';
-import BackdropTypography from './components/BackdropTypography.jsx';
-import { useTheme } from './hooks/useTheme.js';
+import PendulumHero from './components/PendulumHero.jsx';
+import SelectedWork from './components/SelectedWork.jsx';
+import Services from './components/Services.jsx';
+import Toolkit from './components/Toolkit.jsx';
+import About from './components/About.jsx';
+import Contact from './components/Contact.jsx';
+import FAQ from './components/FAQ.jsx';
+import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+import ToolsPage from './components/ToolsPage.jsx';
+import Preloader from './components/Preloader.jsx';
 
 function App() {
-  const { theme, toggleTheme } = useTheme();
+  const [pathname, setPathname] = useState(window.location.pathname);
+  const lenisRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.removeAttribute('data-theme');
+  }, []);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      anchors: true,
+    });
+    lenisRef.current = lenis;
+
+    let frameId;
+    const raf = (time) => {
+      lenis.raf(time);
+      frameId = window.requestAnimationFrame(raf);
+    };
+    frameId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const syncPath = () => {
+      setPathname(window.location.pathname);
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    };
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, []);
+
+  function navigate(path) {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setPathname(path);
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    if (!lenisRef.current) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  if (pathname === '/tools') {
+    return <><Preloader /><ToolsPage onBack={() => navigate('/')} /></>;
+  }
 
   return (
     <>
-      <BackdropTypography />
-      <Navbar onThemeToggle={toggleTheme} theme={theme} />
-      <main className="app-main page-shell" id="top">
-        <HeroBento />
-        <ProjectsBento />
-        <ArchitectureBento />
-        <ServicesBento />
-        <StackBento />
-        <ToolsBento />
-        <AboutBento />
-        <FaqBento />
-        <ContactBento />
+      <Preloader />
+      <Navbar onNavigate={navigate} />
+      <PendulumHero />
+      <main className="app-main app-main-after-hero page-shell">
+        <SelectedWork />
+        <Services />
+        <Toolkit />
+        <About />
+        <FAQ />
+        <Contact />
       </main>
-      <Footer />
     </>
   );
 }

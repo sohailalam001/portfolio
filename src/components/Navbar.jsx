@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import ThemeToggle from './ThemeToggle.jsx';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { createLiquidGlassDataUrl } from '../utils/liquidGlassMap.js';
 
 const sectionLinks = [
@@ -9,15 +9,28 @@ const sectionLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-function Navbar({ theme, onThemeToggle }) {
+function Navbar({ onNavigate }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const { scrollY } = useScroll();
   const generatedId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const filterId = `liquid-glass-${generatedId}`;
   const menuButtonRef = useRef(null);
   const navbarRef = useRef(null);
   const filterRef = useRef(null);
   const mapImageRef = useRef(null);
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (latest < 80) {
+      setIsVisible(true);
+    } else if (latest > previous && latest > 100) {
+      setIsVisible(false);
+    } else if (latest < previous) {
+      setIsVisible(true);
+    }
+  });
 
   useEffect(() => {
     const navbar = navbarRef.current;
@@ -115,7 +128,11 @@ function Navbar({ theme, onThemeToggle }) {
   }
 
   return (
-    <header className="site-header">
+    <motion.header
+      animate={{ y: isVisible ? '0%' : '-130%', opacity: isVisible ? 1 : 0 }}
+      className="site-header"
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+    >
       <svg
         aria-hidden="true"
         className="liquid-glass-definitions"
@@ -156,7 +173,12 @@ function Navbar({ theme, onThemeToggle }) {
         data-scrolled={isScrolled ? 'true' : 'false'}
         ref={navbarRef}
       >
-        <a aria-label="Sohail.dev home" className="navbar-brand" href="#top">
+        <a aria-label="Sohail.dev home" className="navbar-brand" href="/#top" onClick={(event) => {
+          if (onNavigate) {
+            event.preventDefault();
+            onNavigate('/');
+          }
+        }}>
           <span className="navbar-brand-desktop">Sohail.dev</span>
           <span className="navbar-brand-mobile">SOHAIL</span>
         </a>
@@ -170,27 +192,40 @@ function Navbar({ theme, onThemeToggle }) {
           {sectionLinks.map(({ label, href }) => (
             <a
               className="navbar-link"
-              href={href}
+              href={`/${href}`}
               key={label}
               onClick={closeMenu}
             >
-              {label}
+              <span className="navbar-link-mask">
+                <span className="navbar-link-roller">
+                  <span>{label}</span>
+                  <span aria-hidden="true" className="navbar-link-duplicate">{label}</span>
+                </span>
+              </span>
             </a>
           ))}
-          <ThemeToggle
-            className="navbar-theme-toggle navbar-menu-theme"
-            onToggle={onThemeToggle}
-            theme={theme}
-          />
+          <a
+            className="navbar-link"
+            href="/tools"
+            onClick={(event) => {
+              closeMenu();
+              if (onNavigate) {
+                event.preventDefault();
+                onNavigate('/tools');
+              }
+            }}
+          >
+            <span className="navbar-link-mask">
+              <span className="navbar-link-roller">
+                <span>Tools</span>
+                <span aria-hidden="true" className="navbar-link-duplicate">Tools</span>
+              </span>
+            </span>
+          </a>
         </nav>
 
         <div className="navbar-actions">
-          <ThemeToggle
-            className="navbar-theme-toggle navbar-desktop-theme"
-            onToggle={onThemeToggle}
-            theme={theme}
-          />
-          <a className="navbar-cta navbar-contact-cta" href="#contact" onClick={closeMenu}>
+          <a className="navbar-cta navbar-contact-cta" href="/#contact" onClick={closeMenu}>
             Let&apos;s Talk
           </a>
           <button
@@ -206,7 +241,7 @@ function Navbar({ theme, onThemeToggle }) {
           </button>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }
 

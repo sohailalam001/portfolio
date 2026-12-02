@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+.portfolio-preloader {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0f0f0f;
+  color: #eae5dc;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.portfolio-preloader::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(rgb(234 229 220 / 10%) 0.7px, transparent 0.7px),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(0 0 0 / 22%) 4px);
+  background-size: 5px 5px, 100% 4px;
+  content: '';
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.portfolio-preloader[role='status'] {
+  contain: layout paint;
+}
+
+.preloader-badge {
+  position: absolute;
+  top: clamp(1.25rem, 4vw, 2.5rem);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  transform: translateX(-50%);
+  border: 1px solid rgb(234 229 220 / 20%);
+  border-radius: 4px;
+  background: #151517;
+  color: #eae5dc;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.55rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.preloader-badge i {
+  width: 0.28rem;
+  height: 0.28rem;
+  background: #f46a25;
+  box-shadow: 0 0 10px rgb(244 106 37 / 70%);
+}
+
+.preloader-boot-console {
+  display: flex;
+  width: min(34rem, calc(100vw - 2.5rem));
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-1vh);
+}
+
+.preloader-robot {
+  display: block;
+  width: clamp(6.5rem, 17vw, 10rem);
+  height: auto;
+  margin-bottom: 0.45rem;
+  overflow: visible;
+  shape-rendering: crispEdges;
+  filter: drop-shadow(0 12px 26px rgb(29 78 216 / 22%));
+}
+
+.preloader-robot.is-ready {
+  filter: drop-shadow(0 0 22px rgb(34 197 94 / 52%));
+  transition: filter 100ms ease-out;
+}
+
+.preloader-robot-pixel {
+  animation: robot-pixel-blink 0.8s steps(2, end) infinite alternate;
+}
+
+.preloader-robot-pixel:last-child {
+  animation-delay: 0.3s;
+}
+
+@keyframes robot-pixel-blink {
+  to { opacity: 0.25; }
+}
+
+.preloader-counter {
+  color: #f3d34a;
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 4px 4px 0 #f46a25;
+}
+
+.preloader-boot-log {
+  display: flex;
+  width: 100%;
+  min-height: 3.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgb(234 229 220 / 15%);
+  background: rgb(21 21 23 / 94%);
+  color: #eae5dc;
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(0.48rem, 1.2vw, 0.68rem);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.preloader-log-prompt {
+  flex: 0 0 auto;
+  color: #f46a25;
+}
+
+.preloader-log-cursor {
+  width: 0.48rem;
+  height: 0.85rem;
+  flex: 0 0 auto;
+  background: #f3d34a;
+  animation: preloader-cursor-blink 0.65s steps(2, end) infinite;
+}
+
+@keyframes preloader-cursor-blink {
+  50% { opacity: 0; }
+}
+
+.preloader-segmented-track {
+  display: grid;
+  width: 100%;
+  height: 1.35rem;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 0.8rem;
+  padding: 3px;
+  border: 2px solid #eae5dc;
+  background: #0f0f0f;
+  box-shadow: 3px 3px 0 rgb(234 229 220 / 13%);
+}
+
+.preloader-segmented-track i {
+  background: transparent;
+}
+
+.preloader-segmented-track i.is-filled {
+  background: #f46a25;
+  box-shadow: 0 0 7px rgb(244 106 37 / 45%);
+}
+
+.preloader-console-foot {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  color: rgb(234 229 220 / 46%);
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.45rem;
+  letter-spacing: 0.05em;
+}
+
+.preloader-console-foot i {
+  display: inline-block;
+  width: 0.22rem;
+  height: 0.22rem;
+  margin-inline: 0.3rem;
+  background: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+  .preloader-badge { font-size: 0.47rem; }
+  .preloader-boot-console { width: calc(100vw - 2rem); }
+  .preloader-boot-log { min-height: 4rem; padding-inline: 0.55rem; font-size: 0.46rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-robot-pixel,
+  .preloader-log-cursor {
+    animation: none;
+  }
+}

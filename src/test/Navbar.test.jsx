@@ -38,7 +38,7 @@ describe('Navbar', () => {
       'href',
       '#contact',
     );
-    expect(navigation.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(navigation.queryByRole('button', { name: /switch to .* mode/i })).not.toBeInTheDocument();
   });
 
   it('includes the hidden liquid-glass refraction filter without exposing it to assistive technology', () => {

@@ -10,6 +10,10 @@ const ALLOWED_INQUIRY_TYPES = new Set([
   'Job / Internship',
   'Freelance Project',
   'Collaboration',
+  'Full-Stack App',
+  'Frontend UI',
+  'Backend API',
+  'UI/UX Design',
 ]);
 
 function stripTags(value) {

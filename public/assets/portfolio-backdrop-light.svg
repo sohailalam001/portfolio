@@ -13,9 +13,9 @@
       }
     </style>
     <linearGradient id="ground" x1="0" y1="0" x2="1600" y2="1200" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F5F5F4"/>
-      <stop offset=".52" stop-color="#ECECEB"/>
-      <stop offset="1" stop-color="#F2F2F0"/>
+      <stop stop-color="#F3EEE5"/>
+      <stop offset=".52" stop-color="#EAE5DC"/>
+      <stop offset="1" stop-color="#F1ECE3"/>
     </linearGradient>
     <radialGradient id="bronze" cx="0" cy="0" r="1" gradientTransform="matrix(680 360 -430 812 1310 120)" gradientUnits="userSpaceOnUse">
       <stop stop-color="#967752" stop-opacity=".075"/>
