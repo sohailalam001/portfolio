@@ -85,7 +85,7 @@ describe('contact form', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Copy email' }));
 
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith('sohailalam9310@gmail.com'));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('sohailaalam9310@gmail.com'));
     expect(await screen.findByText('Email copied.')).toBeInTheDocument();
   });
 

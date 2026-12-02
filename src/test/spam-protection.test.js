@@ -41,7 +41,7 @@ describe('contact API spam and security controls', () => {
     vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'test-token');
     vi.stubEnv('RESEND_API_KEY', 'test-mail-token');
     vi.stubEnv('CONTACT_FROM', 'Portfolio <portfolio@example.com>');
-    vi.stubEnv('CONTACT_RECIPIENT', 'sohailalam9310@gmail.com');
+    vi.stubEnv('CONTACT_RECIPIENT', 'sohailaalam9310@gmail.com');
   });
 
   afterEach(() => {
