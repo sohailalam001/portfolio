@@ -1,67 +1,8 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { featuredProject } from '../data/projects.js';
+import { projects } from '../data/projectsData.js';
 import ScrollReveal from './ScrollReveal.jsx';
 import './SelectedWork.css';
-
-const projects = [
-  {
-    id: '01',
-    status: 'ONGOING PROJECT',
-    isOngoing: true,
-    title: 'DEV SPRINT',
-    description: 'An agile developer workflow and sprint management platform built to streamline task tracking, team collaboration, and rapid project delivery.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
-    bg: '#1D4ED8',
-    textColor: '#FFFFFF',
-    accentBg: '#F3D34A',
-    accentText: '#111111',
-    liveUrl: featuredProject.liveUrl,
-    sourceUrl: featuredProject.sourceUrl,
-  },
-  {
-    id: '02',
-    status: 'FEATURED PROJECT',
-    isOngoing: false,
-    title: 'PULSE PAY',
-    description: 'A full-stack fintech dashboard and real-time expense analytics web app featuring secure API integrations and interactive data visualizations.',
-    tech: ['React', 'REST API', 'PostgreSQL', 'Chart.js'],
-    bg: '#F46A25',
-    textColor: '#111111',
-    accentBg: '#111111',
-    accentText: '#FFFFFF',
-    liveUrl: null,
-    sourceUrl: null,
-  },
-  {
-    id: '03',
-    status: 'FEATURED PROJECT',
-    isOngoing: false,
-    title: 'CARTFLOW AI',
-    description: 'A modern headless e-commerce storefront with instant search, dynamic cart state management, and a custom admin inventory panel.',
-    tech: ['React', 'Vite', 'Node.js', 'Stripe API'],
-    bg: '#EAE5DC',
-    textColor: '#18181B',
-    accentBg: '#18181B',
-    accentText: '#FFFFFF',
-    liveUrl: null,
-    sourceUrl: null,
-  },
-  {
-    id: '04',
-    status: 'FEATURED PROJECT',
-    isOngoing: false,
-    title: 'SYNAPSE DOCS',
-    description: 'A collaborative real-time markdown workspace and note-taking application with instant cloud sync and clean minimal typography.',
-    tech: ['React', 'WebSockets', 'Node.js', 'Redis'],
-    bg: '#F3D34A',
-    textColor: '#1D4ED8',
-    accentBg: '#1D4ED8',
-    accentText: '#FFFFFF',
-    liveUrl: null,
-    sourceUrl: null,
-  },
-];
 
 function ProjectAction({ href, children }) {
   if (!href) {
@@ -120,7 +61,7 @@ function ProjectPreview({ project }) {
   );
 }
 
-function WorkCard({ project, index, scrollYProgress }) {
+function WorkCard({ project, index, scrollYProgress, onNavigate }) {
   const cardRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
   const scale = useTransform(scrollYProgress, (progress) => {
@@ -143,11 +84,28 @@ function WorkCard({ project, index, scrollYProgress }) {
     opacity,
   };
 
+  function handleCardClick(event) {
+    if (event.target.closest('a, button, [role="button"]')) return;
+    onNavigate(`/case-study/${project.slug}`);
+  }
+
+  function handleCardKeyDown(event) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onNavigate(`/case-study/${project.slug}`);
+    }
+  }
+
   return (
     <motion.article
       aria-labelledby={`work-project-${project.id}`}
       className="selected-work-card"
       data-cursor="VIEW"
+      onClick={handleCardClick}
+      onKeyDown={handleCardKeyDown}
+      tabIndex={0}
+      aria-label={`Open ${project.title} case study`}
       ref={cardRef}
       style={cardStyle}
     >
@@ -165,14 +123,31 @@ function WorkCard({ project, index, scrollYProgress }) {
         <div className="selected-work-actions">
           <ProjectAction href={project.liveUrl}>Live Preview</ProjectAction>
           <ProjectAction href={project.sourceUrl}>Source Code</ProjectAction>
+          <button className="selected-work-action selected-work-case-study" onClick={() => onNavigate(`/case-study/${project.slug}`)} type="button">
+            Case Study <span aria-hidden="true">↗</span>
+          </button>
         </div>
       </div>
-      <ProjectPreview project={project} />
+      <div
+        aria-label={`Open the ${project.title} case study`}
+        className="selected-work-preview-control"
+        onClick={() => onNavigate(`/case-study/${project.slug}`)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onNavigate(`/case-study/${project.slug}`);
+          }
+        }}
+        role="button"
+        tabIndex={0}
+      >
+        <ProjectPreview project={project} />
+      </div>
     </motion.article>
   );
 }
 
-function SelectedWork() {
+function SelectedWork({ onNavigate }) {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -194,6 +169,7 @@ function SelectedWork() {
               key={project.id}
               project={project}
               scrollYProgress={scrollYProgress}
+              onNavigate={onNavigate}
             />
           ))}
         </div>
