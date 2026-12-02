@@ -1,0 +1,47 @@
+.custom-cursor {
+  position: fixed;
+  z-index: 9998;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+.custom-cursor-icon {
+  display: block;
+  overflow: visible;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  filter: drop-shadow(3px 3px 0 #111111);
+}
+
+.custom-cursor-arrow {
+  width: 28px;
+  height: 28px;
+}
+
+.custom-cursor-hand {
+  width: 30px;
+  height: 30px;
+}
+
+.custom-cursor-magnifier {
+  width: 36px;
+  height: 36px;
+}
+
+body.custom-cursor-active,
+body.custom-cursor-active *,
+body.custom-cursor-active *::before,
+body.custom-cursor-active *::after {
+  cursor: none !important;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .custom-cursor {
+    display: none !important;
+  }
+}

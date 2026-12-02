@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile.js';
 import './About.css';
+import ScrollReveal from './ScrollReveal.jsx';
 
 const techRows = [
   {
@@ -48,23 +49,23 @@ function About() {
     <section aria-labelledby="about-heading" className="about-section" id="about">
       <div className="about-inner">
         <header className="about-heading">
-          <p className="about-eyebrow">ABOUT ME</p>
-          <motion.h2
+          <ScrollReveal><p className="about-eyebrow">ABOUT ME</p></ScrollReveal>
+          <ScrollReveal className="scroll-reveal-mask" delay={0.1} yOffset={42}><motion.h2
             id="about-heading"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             DESIGNER MINDSET. ENGINEER EXECUTION.
-          </motion.h2>
+          </motion.h2></ScrollReveal>
         </header>
 
         <motion.div
           className="about-grid"
           initial="hidden"
           variants={gridVariants}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.12 }}
           whileInView="visible"
         >
           <motion.article

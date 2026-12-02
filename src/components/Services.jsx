@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import ScrollReveal from './ScrollReveal.jsx';
 import './Services.css';
 
 const services = [
@@ -46,11 +47,11 @@ function Services() {
     <section aria-labelledby="services-heading" className="services-section" id="services">
       <div className="services-inner">
         <header className="services-heading">
-          <p className="services-eyebrow">WHAT I DO</p>
-          <h2 id="services-heading">SERVICES.</h2>
+          <ScrollReveal><p className="services-eyebrow">WHAT I DO</p></ScrollReveal>
+          <ScrollReveal className="scroll-reveal-mask" delay={0.1} yOffset={42}><h2 id="services-heading">SERVICES.</h2></ScrollReveal>
         </header>
 
-        <div className="services-list">
+        <motion.div className="services-list" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={{ visible: { transition: { staggerChildren: 0.1 } } }}>
           {services.map((service) => {
             const isActive = activeNumber === service.number;
             const panelId = `service-panel-${service.number}`;
@@ -59,6 +60,7 @@ function Services() {
 
             return (
               <motion.article
+                variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
                 animate={{ backgroundColor: activeColor, color: textColor }}
                 className={`services-row${isActive ? ' is-active' : ''}`}
                 key={service.number}
@@ -109,7 +111,7 @@ function Services() {
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

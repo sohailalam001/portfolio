@@ -4,8 +4,10 @@ import { profile } from '../data/profile.js';
 import { contactInputLimits, sanitizeContactInput } from '../utils/sanitize.js';
 import { getSafeLinkProps } from '../utils/url.js';
 import './Contact.css';
+import ScrollReveal from './ScrollReveal.jsx';
 
 const EMAIL = profile.email;
+const WEB3FORMS_ACCESS_KEY = '962c229e-57df-483d-a110-b31937394c02';
 const COOLDOWN_SECONDS = 30;
 const contactNeeds = ['Full-Stack App', 'Frontend UI', 'Backend API', 'UI/UX Design'];
 const tickerText = "LET'S BUILD TOGETHER — FULL-STACK ENGINEERING — UI/UX DESIGN — OPEN FOR WORK —";
@@ -111,15 +113,21 @@ function Contact() {
     setIsSubmitting(true);
     setStatus('Sending your message...');
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(result.values),
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: result.values.name,
+          email: result.values.email,
+          subject: `Portfolio inquiry: ${result.values.inquiryType}`,
+          inquiry_type: result.values.inquiryType,
+          message: result.values.message,
+          botcheck: result.values.website,
+        }),
       });
-      if (response.status === 429) {
-        const seconds = beginCooldown(Number(response.headers.get('Retry-After')) || 60);
-        setStatus(`Please wait ${seconds} seconds before trying again.`);
-      } else if (!response.ok) {
+      const delivery = await response.json();
+      if (!response.ok || !delivery.success) {
         setStatus('Your message could not be sent. Please try again or email me directly.');
       } else {
         setValues({ name: '', email: '', inquiryType: '', message: '', website: '' });
@@ -140,14 +148,14 @@ function Contact() {
   return (
     <section aria-labelledby="contact-heading" className="contact-section" id="contact">
       <div className="contact-inner">
-        <div className="contact-cta-card">
+        <ScrollReveal className="contact-cta-reveal" yOffset={40} scale={0.95}><div className="contact-cta-card">
           <div className="contact-pitch">
             <span className="contact-availability"><i /> AVAILABLE FOR PROJECTS &amp; ROLES</span>
             <motion.h2
               id="contact-heading"
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
               LET&apos;S BUILD SOMETHING GREAT.
@@ -216,7 +224,7 @@ function Contact() {
               )}
             </AnimatePresence>
           </form>
-        </div>
+        </div></ScrollReveal>
 
         <footer className="mega-footer">
           <div aria-hidden="true" className="mega-footer-ticker">
@@ -260,17 +268,18 @@ function Contact() {
             </div>
           </div>
 
-          <div aria-label="Sohail Alam" className="mega-footer-wordmark">
+          <motion.div aria-label="Sohail Alam" className="mega-footer-wordmark" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={{ visible: { transition: { staggerChildren: 0.045 } } }}>
             {'SOHAIL ALAM.'.split('').map((letter, index) => (
               <motion.span
                 aria-hidden="true"
                 key={`${letter}-${index}`}
                 style={letter === ' ' ? { width: '0.28em' } : undefined}
+                variants={{ hidden: { opacity: 0, y: 60 }, visible: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] } } }}
                 whileHover={letter === ' ' ? undefined : { y: -14, color: '#F46A25' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 14 }}
               >{letter === ' ' ? '\u00a0' : letter}</motion.span>
             ))}
-          </div>
+          </motion.div>
 
           <div className="mega-footer-bottom">
             <p>{'\u00a9'} {new Date().getFullYear()} Sohail Alam. Designed &amp; Engineered from scratch.</p>

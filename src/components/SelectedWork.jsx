@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { featuredProject } from '../data/projects.js';
+import ScrollReveal from './ScrollReveal.jsx';
 import './SelectedWork.css';
 
 const projects = [
@@ -146,6 +147,7 @@ function WorkCard({ project, index, scrollYProgress }) {
     <motion.article
       aria-labelledby={`work-project-${project.id}`}
       className="selected-work-card"
+      data-cursor="VIEW"
       ref={cardRef}
       style={cardStyle}
     >
@@ -181,9 +183,9 @@ function SelectedWork() {
     <section aria-labelledby="selected-work-heading" className="selected-work-section" id="work" ref={sectionRef}>
       <div className="selected-work-inner">
         <header className="selected-work-heading">
-          <p className="selected-work-eyebrow"><span /> SELECTED WORK</p>
-          <h2 id="selected-work-heading">THINGS I’VE BUILT.</h2>
-          <p className="selected-work-intro">A few products, platforms, and ideas brought to life.</p>
+          <ScrollReveal><p className="selected-work-eyebrow"><span /> SELECTED WORK</p></ScrollReveal>
+          <ScrollReveal className="scroll-reveal-mask" delay={0.1} yOffset={42}><h2 id="selected-work-heading">THINGS I’VE BUILT.</h2></ScrollReveal>
+          <ScrollReveal delay={0.18}><p className="selected-work-intro">A few products, platforms, and ideas brought to life.</p></ScrollReveal>
         </header>
         <div className="selected-work-stack">
           {projects.map((project, index) => (

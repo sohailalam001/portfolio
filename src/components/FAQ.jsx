@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import './FAQ.css';
+import ScrollReveal from './ScrollReveal.jsx';
 
 const faqs = [
   {
@@ -39,20 +40,20 @@ function FAQ() {
       <div className="faq-layout">
         <div className="faq-left-column">
           <header className="faq-header">
-            <p className="faq-eyebrow">FAQ</p>
-            <motion.h2
+            <ScrollReveal><p className="faq-eyebrow">FAQ</p></ScrollReveal>
+            <ScrollReveal className="scroll-reveal-mask" delay={0.1} yOffset={42}><motion.h2
               id="faq-heading"
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
               GOT QUESTIONS?
-            </motion.h2>
-            <p className="faq-subtitle">Everything you need to know about my process, tech stack, and availability.</p>
+            </motion.h2></ScrollReveal>
+            <ScrollReveal delay={0.18}><p className="faq-subtitle">Everything you need to know about my process, tech stack, and availability.</p></ScrollReveal>
           </header>
 
-          <aside className="faq-contact-card">
+          <ScrollReveal scale={0.97}><aside className="faq-contact-card">
             <span aria-hidden="true" className="faq-contact-mark">?</span>
             <h3>Still have a specific question?</h3>
             <p>Let&apos;s chat about your project idea or role.</p>
@@ -62,16 +63,17 @@ function FAQ() {
             >
               Let's Talk <span aria-hidden="true">↗</span>
             </a>
-          </aside>
+          </aside></ScrollReveal>
         </div>
 
-        <div aria-label="Frequently asked questions" className="faq-accordion-list">
+        <motion.div aria-label="Frequently asked questions" className="faq-accordion-list" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-answer-${index + 1}`;
 
             return (
               <motion.article
+                variants={{ hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }}
                 animate={{
                   borderColor: isOpen ? '#1D4ED8' : 'rgba(255, 255, 255, 0.12)',
                   backgroundColor: isOpen ? '#1b1f2a' : '#18181B',
@@ -119,7 +121,7 @@ function FAQ() {
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

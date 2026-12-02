@@ -7,6 +7,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import './Toolkit.css';
+import ScrollReveal from './ScrollReveal.jsx';
 
 const toolkit = [
   {
@@ -44,8 +45,8 @@ const toolkit = [
 ];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, y: 28, scale: 0.94 },
+  visible: { opacity: 1, y: 0, scale: 1 },
 };
 
 function TiltCard({ card }) {
@@ -117,14 +118,14 @@ function Toolkit() {
     <section aria-labelledby="toolkit-heading" className="toolkit-section" id="stack">
       <div className="toolkit-inner">
         <header className="toolkit-heading">
-          <p className="toolkit-eyebrow">TOOLS I WORK WITH</p>
-          <h2 id="toolkit-heading">PRACTICAL EVOLVING TOOLKIT.</h2>
+          <ScrollReveal><p className="toolkit-eyebrow">TOOLS I WORK WITH</p></ScrollReveal>
+          <ScrollReveal className="scroll-reveal-mask" delay={0.1} yOffset={42}><h2 id="toolkit-heading">PRACTICAL EVOLVING TOOLKIT.</h2></ScrollReveal>
         </header>
         <motion.div
           className="toolkit-grid"
           initial="hidden"
           variants={{ visible: { transition: { staggerChildren: prefersReducedMotion ? 0 : 0.1 } } }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.12 }}
           whileInView="visible"
         >
           {toolkit.map((card) => <TiltCard card={card} key={card.number} />)}

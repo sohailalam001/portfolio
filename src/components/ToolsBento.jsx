@@ -7,6 +7,7 @@ import {
   formatJson,
   generateSecurePassword,
 } from '../utils/browserTools.js';
+import { extraTools } from './ExtraTools.jsx';
 
 const sampleJson = JSON.stringify({
   project: 'Studio North',
@@ -23,6 +24,7 @@ const tabs = [
   { id: 'json', label: 'JSON Formatter', accent: '#1D4ED8', accentText: '#FFFFFF', number: '01' },
   { id: 'password', label: 'Password Generator', accent: '#F46A25', accentText: '#111111', number: '02' },
   { id: 'text', label: 'Word & Char Counter', accent: '#F3D34A', accentText: '#111111', number: '03' },
+  ...extraTools.map((tool, index) => ({ id: tool.id, label: tool.title, accent: ['#1D4ED8', '#F46A25', '#F3D34A'][index % 3], accentText: index % 3 === 2 ? '#111111' : '#FFFFFF', number: String(index + 4).padStart(2, '0') })),
 ];
 
 async function copyToClipboard(value) {
@@ -237,7 +239,12 @@ function TextCounterTool() {
   );
 }
 
-const toolContent = { json: JsonTool, password: PasswordTool, text: TextCounterTool };
+const toolContent = {
+  json: JsonTool,
+  password: PasswordTool,
+  text: TextCounterTool,
+  ...Object.fromEntries(extraTools.map(({ id, Component }) => [id, Component])),
+};
 
 function ToolsBento() {
   const [activeTool, setActiveTool] = useState('json');

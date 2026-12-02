@@ -11,6 +11,7 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import ToolsPage from './components/ToolsPage.jsx';
 import Preloader from './components/Preloader.jsx';
+import CustomCursor from './components/CustomCursor.jsx';
 
 function App() {
   const [pathname, setPathname] = useState(window.location.pathname);
@@ -62,12 +63,13 @@ function App() {
   }
 
   if (pathname === '/tools') {
-    return <><Preloader /><ToolsPage onBack={() => navigate('/')} /></>;
+    return <><CustomCursor /><Preloader /><ToolsPage onBack={() => navigate('/')} /></>;
   }
 
   return (
     <>
       <Preloader />
+      <CustomCursor />
       <Navbar onNavigate={navigate} />
       <PendulumHero />
       <main className="app-main app-main-after-hero page-shell">

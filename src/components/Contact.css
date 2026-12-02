@@ -22,6 +22,14 @@
   color: #111;
 }
 
+.contact-cta-reveal {
+  will-change: transform, opacity;
+}
+
+.mega-footer-wordmark {
+  will-change: transform, opacity;
+}
+
 .contact-pitch {
   display: flex;
   flex-direction: column;
