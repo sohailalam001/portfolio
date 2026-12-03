@@ -63,7 +63,7 @@ function CaseStudyPage({ slug, onNavigate }) {
 
   function backToWork(event) {
     event.preventDefault();
-    onNavigate('/#work');
+    onNavigate('/work');
   }
 
   function visitNext(event) {
@@ -81,7 +81,7 @@ function CaseStudyPage({ slug, onNavigate }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <a className="case-page-back" href="/#work" onClick={backToWork}><span aria-hidden="true">←</span> Back to Portfolio</a>
+          <a className="case-page-back" href="/work" onClick={backToWork}><span aria-hidden="true">←</span> Back to Portfolio</a>
           <div className="case-page-nav-actions">
             <SafeAction className="case-page-nav-action is-live" href={project.caseStudy.liveUrl} title="Live preview is not available yet">Live Preview <span aria-hidden="true">↗</span></SafeAction>
             <SafeAction className="case-page-nav-action is-repo" href={project.caseStudy.repoUrl} title="Repository link is not available yet">GitHub Repo <span aria-hidden="true">↗</span></SafeAction>
@@ -166,7 +166,7 @@ function CaseStudyPage({ slug, onNavigate }) {
         <ScrollReveal yOffset={18}>
           <footer className="case-page-footer">
             <span>© 2026 Sohail Alam <i aria-hidden="true">•</i></span>
-            <a href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Back to Top <span aria-hidden="true">↑</span></a>
+            <a href="/" onClick={(event) => { event.preventDefault(); onNavigate('/'); }}>Back to Home <span aria-hidden="true">↑</span></a>
           </footer>
         </ScrollReveal>
       </div>

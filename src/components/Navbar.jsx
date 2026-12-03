@@ -1,15 +1,16 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { createLiquidGlassDataUrl } from '../utils/liquidGlassMap.js';
 
 const sectionLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/services' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ];
 
-function Navbar({ onNavigate }) {
+function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -173,15 +174,10 @@ function Navbar({ onNavigate }) {
         data-scrolled={isScrolled ? 'true' : 'false'}
         ref={navbarRef}
       >
-        <a aria-label="Sohail.dev home" className="navbar-brand" href="/#top" onClick={(event) => {
-          if (onNavigate) {
-            event.preventDefault();
-            onNavigate('/');
-          }
-        }}>
+        <Link aria-label="Sohail.dev home" className="navbar-brand" onClick={closeMenu} to="/">
           <span className="navbar-brand-desktop">Sohail.dev</span>
           <span className="navbar-brand-mobile">SOHAIL</span>
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary navigation"
@@ -189,10 +185,10 @@ function Navbar({ onNavigate }) {
           id="primary-navigation"
           onKeyDown={handleMenuKeyDown}
         >
-          {sectionLinks.map(({ label, href }) => (
-            <a
+          {sectionLinks.map(({ label, to }) => (
+            <Link
               className="navbar-link"
-              href={`/${href}`}
+              to={to}
               key={label}
               onClick={closeMenu}
             >
@@ -202,18 +198,12 @@ function Navbar({ onNavigate }) {
                   <span aria-hidden="true" className="navbar-link-duplicate">{label}</span>
                 </span>
               </span>
-            </a>
+            </Link>
           ))}
-          <a
+          <Link
             className="navbar-link"
-            href="/tools"
-            onClick={(event) => {
-              closeMenu();
-              if (onNavigate) {
-                event.preventDefault();
-                onNavigate('/tools');
-              }
-            }}
+            to="/tools"
+            onClick={closeMenu}
           >
             <span className="navbar-link-mask">
               <span className="navbar-link-roller">
@@ -221,13 +211,13 @@ function Navbar({ onNavigate }) {
                 <span aria-hidden="true" className="navbar-link-duplicate">Tools</span>
               </span>
             </span>
-          </a>
+          </Link>
         </nav>
 
         <div className="navbar-actions">
-          <a className="navbar-cta navbar-contact-cta" href="/#contact" onClick={closeMenu}>
+          <Link className="navbar-cta navbar-contact-cta" to="/contact" onClick={closeMenu}>
             Let&apos;s Talk
-          </a>
+          </Link>
           <button
             aria-controls="primary-navigation"
             aria-expanded={isMenuOpen}

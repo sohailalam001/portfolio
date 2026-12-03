@@ -7,7 +7,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="page-shell footer-inner">
-        <a className="footer-brand" href="#top">Sohail.dev</a>
+        <a className="footer-brand" href="/">Sohail.dev</a>
         <p>Designed and built by {profile.name}.</p>
         {github && <a {...github} className="text-link">GitHub <span aria-hidden="true">↗</span></a>}
       </div>

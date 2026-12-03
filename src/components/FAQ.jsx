@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import './FAQ.css';
 import ScrollReveal from './ScrollReveal.jsx';
 
@@ -57,12 +58,12 @@ function FAQ() {
             <span aria-hidden="true" className="faq-contact-mark">?</span>
             <h3>Still have a specific question?</h3>
             <p>Let&apos;s chat about your project idea or role.</p>
-            <a
+            <Link
               className="faq-contact-link"
-              href="#contact"
+              to="/contact"
             >
               Let's Talk <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </aside></ScrollReveal>
         </div>
 

@@ -1,0 +1,11 @@
+.execution-process-section { padding: clamp(4rem, 8vw, 7rem) 24px; background: #eae5dc; color: #18181b; }
+.execution-process-grid { display: grid; width: min(100%, 1200px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 auto; padding: 0; list-style: none; }
+.execution-process-grid li { min-height: 250px; padding: 1.35rem; border: 1px solid rgb(24 24 27 / 14%); border-radius: 18px; background: #f5f2ec; }
+.execution-process-grid li > span { color: #1d4ed8; font-family: 'Silkscreen', monospace; font-size: 0.58rem; line-height: 1.6; }
+.execution-process-grid h3 { margin: 3rem 0 0; font-size: clamp(1rem, 1.8vw, 1.35rem); font-weight: 900; letter-spacing: -0.04em; }
+.execution-process-grid p { margin: 0.7rem 0 0; color: #5c5a56; font-size: 0.86rem; line-height: 1.65; }
+[data-theme="dark"] .execution-process-section { background: #0f0f0f; color: #f8f7f4; }
+[data-theme="dark"] .execution-process-grid li { border-color: rgb(255 255 255 / 14%); background: #18181b; }
+[data-theme="dark"] .execution-process-grid p { color: #c2c2c6; }
+@media (max-width: 900px) { .execution-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .execution-process-section { padding-inline: 16px; } .execution-process-grid { grid-template-columns: 1fr; } .execution-process-grid li { min-height: 0; } .execution-process-grid h3 { margin-top: 1.5rem; } }

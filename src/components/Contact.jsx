@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { profile } from '../data/profile.js';
 import { contactInputLimits, sanitizeContactInput } from '../utils/sanitize.js';
-import { getSafeLinkProps } from '../utils/url.js';
 import './Contact.css';
 import ScrollReveal from './ScrollReveal.jsx';
 
@@ -10,16 +9,6 @@ const EMAIL = profile.email;
 const WEB3FORMS_ACCESS_KEY = '962c229e-57df-483d-a110-b31937394c02';
 const COOLDOWN_SECONDS = 30;
 const contactNeeds = ['Full-Stack App', 'Frontend UI', 'Backend API', 'UI/UX Design'];
-const tickerText = "LET'S BUILD TOGETHER — FULL-STACK ENGINEERING — UI/UX DESIGN — OPEN FOR WORK —";
-const footerLinks = [
-  ['Work', '#work'],
-  ['Services', '#services'],
-  ['Toolkit', '#stack'],
-  ['About', '#about'],
-  ['FAQ', '#faq'],
-  ['Free Tools \u2197', '/tools'],
-];
-
 function validateContact(input) {
   const values = sanitizeContactInput(input);
   if (!values) {
@@ -39,23 +28,9 @@ function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
-  const [localTime, setLocalTime] = useState('');
   const cooldownTimer = useRef(null);
   const copyTimer = useRef(null);
   const prefersReducedMotion = useReducedMotion();
-  const github = getSafeLinkProps(profile.githubUrl);
-
-  useEffect(() => {
-    const updateTime = () => setLocalTime(new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true,
-    }).format(new Date()));
-    updateTime();
-    const timer = window.setInterval(updateTime, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => () => {
     window.clearInterval(cooldownTimer.current);
@@ -226,68 +201,6 @@ function Contact() {
           </form>
         </div></ScrollReveal>
 
-        <footer className="mega-footer">
-          <div aria-hidden="true" className="mega-footer-ticker">
-            <div className="mega-footer-ticker-track">
-              {[0, 1, 2, 3].map((copy) => <span key={copy}>{tickerText}</span>)}
-            </div>
-          </div>
-
-          <div className="mega-footer-grid">
-            <div className="mega-footer-status">
-              <p className="mega-footer-label">LOCAL TIME <span>{'\u2022'}</span> INDIA</p>
-              <p aria-label="Local time in India" className="mega-footer-clock">{localTime || '--:-- --'} <span>IST</span></p>
-              <p className="mega-footer-location"><i /> Based in India {'\u2022'} Available Worldwide</p>
-            </div>
-
-            <nav aria-label="Footer navigation" className="mega-footer-navigation">
-              <p className="mega-footer-label">EXPLORE</p>
-              <div>
-                {footerLinks.map(([label, href]) => <a href={href} key={label}>{label}</a>)}
-              </div>
-            </nav>
-
-            <div className="mega-footer-socials">
-              <p className="mega-footer-label">ELSEWHERE</p>
-              <div>
-                {github && (
-                  <motion.a {...github} whileHover={{ y: -4, scale: 1.04 }} transition={{ type: 'spring', stiffness: 360, damping: 18 }}>
-                    GitHub <span aria-hidden="true">{'\u2197'}</span>
-                  </motion.a>
-                )}
-                {profile.linkedinUrl && (
-                  <motion.a href={profile.linkedinUrl} rel="noreferrer" target="_blank" whileHover={{ y: -4, scale: 1.04 }} transition={{ type: 'spring', stiffness: 360, damping: 18 }}>
-                    LinkedIn <span aria-hidden="true">{'\u2197'}</span>
-                  </motion.a>
-                )}
-                <motion.a href={`mailto:${EMAIL}`} whileHover={{ y: -4, scale: 1.04 }} transition={{ type: 'spring', stiffness: 360, damping: 18 }}>Email</motion.a>
-                <motion.a href="/tools" whileHover={{ y: -4, scale: 1.04 }} transition={{ type: 'spring', stiffness: 360, damping: 18 }}>
-                  Free Tools <span aria-hidden="true">{'\u2197'}</span>
-                </motion.a>
-              </div>
-            </div>
-          </div>
-
-          <motion.div aria-label="Sohail Alam" className="mega-footer-wordmark" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }} variants={{ visible: { transition: { staggerChildren: 0.045 } } }}>
-            {'SOHAIL ALAM.'.split('').map((letter, index) => (
-              <motion.span
-                aria-hidden="true"
-                key={`${letter}-${index}`}
-                style={letter === ' ' ? { width: '0.28em' } : undefined}
-                variants={{ hidden: { opacity: 0, y: 60 }, visible: { opacity: 1, y: 0, transition: { duration: prefersReducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] } } }}
-                whileHover={letter === ' ' ? undefined : { y: -14, color: '#F46A25' }}
-                transition={{ type: 'spring', stiffness: 420, damping: 14 }}
-              >{letter === ' ' ? '\u00a0' : letter}</motion.span>
-            ))}
-          </motion.div>
-
-          <div className="mega-footer-bottom">
-            <p>{'\u00a9'} {new Date().getFullYear()} Sohail Alam. Designed &amp; Engineered from scratch.</p>
-            <a href="#top">
-              BACK TO TOP <span aria-hidden="true">{'\u2191'}</span>
-            </a>
-          </div>
-        </footer>
       </div>
     </section>
   );

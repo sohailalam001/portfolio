@@ -1,0 +1,8 @@
+.contact-facts-section { display: grid; width: min(100% - 48px, 1200px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 0 auto clamp(3rem, 7vw, 6rem); }
+.contact-facts-section article { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgb(24 24 27 / 14%); border-radius: 18px; background: rgb(244 240 232 / 88%); }
+.contact-facts-section article > span { color: #1d4ed8; font-family: 'Silkscreen', monospace; font-size: 0.6rem; }
+.contact-facts-section h2 { margin: 1.25rem 0 0; font-size: clamp(1.4rem, 3vw, 2.25rem); letter-spacing: -0.06em; }
+.contact-facts-section p { margin: 0.5rem 0 0; color: #666; font-size: 0.88rem; }
+[data-theme="dark"] .contact-facts-section article { border-color: rgb(255 255 255 / 16%); background: #18181b; }
+[data-theme="dark"] .contact-facts-section p { color: #c2c2c6; }
+@media (max-width: 600px) { .contact-facts-section { width: calc(100% - 32px); grid-template-columns: 1fr; } }
