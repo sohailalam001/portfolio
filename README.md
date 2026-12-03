@@ -54,7 +54,7 @@ Copy `.env.example` for local server-side development and set real values only i
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_ORIGIN` | Exact production HTTPS origin allowed to submit the form (`https://sohailalam.vercel.app`). |
+| `SITE_ORIGIN` | Exact production HTTPS origin allowed to submit the form (`https://sohaildevopscode.vercel.app`). |
 | `RESEND_API_KEY` | Resend server API credential. |
 | `CONTACT_FROM` | Sender identity verified with Resend. |
 | `CONTACT_RECIPIENT` | Destination inbox (currently the supplied public email). |
@@ -77,7 +77,7 @@ Vitest runs in jsdom. Tests cover theme persistence, navbar behavior, section re
 
 1. Import the repository into Vercel and select the Vite framework preset. The build command is `npm run build` and output directory is `dist`.
 2. Add the six server-side variables above in Vercel's encrypted environment settings. Never prefix secrets with `VITE_`.
-3. Set `SITE_ORIGIN` to `https://sohailalam.vercel.app` for production. Canonical metadata, robots, and sitemap use this same origin.
+3. Set `SITE_ORIGIN` to `https://sohaildevopscode.vercel.app` for production. Canonical metadata, robots, and sitemap use this same origin.
 4. Configure a Resend verified sender and an Upstash Redis REST database. The contact API intentionally returns 503 and sends nothing when the persistent limiter is unavailable.
 5. Verify response headers and contact behavior in a Vercel preview and production deployment. Check the final CSP against actual assets before adding any host or directive.
 6. Before release, replace `public/resume.pdf` with Sohail's approved resume and check every published content claim and link.

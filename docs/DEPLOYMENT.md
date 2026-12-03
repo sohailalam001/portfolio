@@ -5,8 +5,8 @@
 1. Import this repository with the Vite preset; use `npm run build` and `dist` as the output directory. Vercel deploys `api/contact.js` as the `/api/contact` serverless function.
 2. Create an Upstash Redis REST database and configure its URL and token as `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
 3. Configure a Resend API key and verified sender identity as `RESEND_API_KEY` and `CONTACT_FROM`. Set `CONTACT_RECIPIENT` to the approved inbox.
-4. Set `SITE_ORIGIN` to `https://sohailalam.vercel.app` for production, without a path or trailing slash.
-5. Keep the canonical metadata, `robots.txt`, and `sitemap.xml` aligned with `https://sohailalam.vercel.app` if the production domain changes.
+4. Set `SITE_ORIGIN` to `https://sohaildevopscode.vercel.app` for production, without a path or trailing slash.
+5. Keep the canonical metadata, `robots.txt`, and `sitemap.xml` aligned with `https://sohaildevopscode.vercel.app` if the production domain changes.
 6. Replace the resume placeholder with the approved PDF and verify all portfolio facts and project links.
 
 ## Release checks

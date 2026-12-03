@@ -10,10 +10,10 @@ describe('search metadata', () => {
     );
 
     expect(html).toContain('name="description"');
-    expect(html).toContain('<link rel="canonical" href="https://sohailalam.vercel.app/" />');
+    expect(html).toContain('<link rel="canonical" href="https://sohaildevopscode.vercel.app/" />');
     expect(html).toContain('property="og:title"');
     expect(html).toContain('property="og:description"');
-    expect(html).toContain('property="og:url" content="https://sohailalam.vercel.app/"');
+    expect(html).toContain('property="og:url" content="https://sohaildevopscode.vercel.app/"');
     expect(html).not.toContain('example.com');
     expect(structuredData).not.toBeNull();
     expect(JSON.parse(structuredData[1])).toMatchObject({
@@ -28,8 +28,8 @@ describe('search metadata', () => {
     const sitemap = await readFile(join(process.cwd(), 'public/sitemap.xml'), 'utf8');
 
     expect(robots).toContain('User-agent: *');
-    expect(robots).toContain('Sitemap: https://sohailalam.vercel.app/sitemap.xml');
-    expect(sitemap).toContain('<loc>https://sohailalam.vercel.app/</loc>');
+    expect(robots).toContain('Sitemap: https://sohaildevopscode.vercel.app/sitemap.xml');
+    expect(sitemap).toContain('<loc>https://sohaildevopscode.vercel.app/</loc>');
     expect(sitemap.trim()).toMatch(/^<\?xml[\s\S]*<\/urlset>$/);
   });
 });
