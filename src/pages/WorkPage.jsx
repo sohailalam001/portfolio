@@ -5,6 +5,7 @@ import { projects } from '../data/projectsData.js';
 import PageIntro from './PageIntro.jsx';
 import './DedicatedPage.css';
 import './WorkPage.css';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 
 const filters = ['All', 'Full-Stack', 'Frontend & UI', 'Backend'];
 const categoriesBySlug = {
@@ -108,6 +109,7 @@ function WorkPage() {
         title="CRAFTED PRODUCTS & SYSTEMS."
       />
       <section aria-label="Project archive" className="work-archive-section">
+        <ScrollReveal>
         <div className="work-archive-toolbar">
           <div aria-label="Filter projects by discipline" className="work-archive-filters" role="group">
             {filters.map((filter) => (
@@ -119,9 +121,10 @@ function WorkPage() {
           </div>
           <p>{String(visibleProjects.length).padStart(2, '0')} PROJECTS / BRIEFS</p>
         </div>
+        </ScrollReveal>
         <motion.div className="work-archive-list" layout>
           <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project) => <ProjectArchiveCard index={projects.indexOf(project)} key={project.id} project={project} />)}
+            {visibleProjects.map((project) => <ScrollReveal key={project.id} delay={projects.indexOf(project) * 0.07}><ProjectArchiveCard index={projects.indexOf(project)} project={project} /></ScrollReveal>)}
           </AnimatePresence>
         </motion.div>
       </section>

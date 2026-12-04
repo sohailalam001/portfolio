@@ -21,6 +21,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
 import WorkPage from './pages/WorkPage.jsx';
+import ScrollReveal from './components/ScrollReveal.jsx';
 
 function HomePage({ onNavigate }) {
   return (
@@ -30,13 +31,13 @@ function HomePage({ onNavigate }) {
       <Navbar />
       <PendulumHero />
       <main className="app-main app-main-after-hero page-shell">
-        <SelectedWork onNavigate={onNavigate} />
-        <Services />
-        <Toolkit />
-        <About />
-        <GithubActivity />
-        <FAQ />
-        <Contact />
+        <ScrollReveal><SelectedWork onNavigate={onNavigate} /></ScrollReveal>
+        <ScrollReveal><Services /></ScrollReveal>
+        <ScrollReveal><Toolkit /></ScrollReveal>
+        <ScrollReveal><About /></ScrollReveal>
+        <ScrollReveal><GithubActivity /></ScrollReveal>
+        <ScrollReveal><FAQ /></ScrollReveal>
+        <ScrollReveal><Contact /></ScrollReveal>
       </main>
       <MegaFooter />
     </>

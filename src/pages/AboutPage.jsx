@@ -3,6 +3,7 @@ import Toolkit from '../components/Toolkit.jsx';
 import GithubActivity from '../components/GithubActivity.jsx';
 import FAQ from '../components/FAQ.jsx';
 import PageIntro from './PageIntro.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 import './DedicatedPage.css';
 import './AboutPage.css';
 
@@ -14,7 +15,7 @@ function AboutPage() {
         eyebrow="THE ENGINEER BEHIND THE CODE"
         title="SOHAIL ALAM."
       />
-      <section aria-labelledby="about-story-heading" className="about-story-section">
+      <ScrollReveal><section aria-labelledby="about-story-heading" className="about-story-section">
         <div className="about-story-inner">
           <p className="about-story-index">01 / HOW I THINK ABOUT THE WORK</p>
           <h2 id="about-story-heading">GOOD SOFTWARE CONNECTS THE DETAILS.</h2>
@@ -23,11 +24,11 @@ function AboutPage() {
             <p>That means moving comfortably between interaction design, React interfaces, API boundaries, data models, and the small loading and error states that make a product feel considered.</p>
           </div>
         </div>
-      </section>
-      <About />
-      <Toolkit />
-      <GithubActivity />
-      <FAQ />
+      </section></ScrollReveal>
+      <ScrollReveal><About /></ScrollReveal>
+      <ScrollReveal><Toolkit /></ScrollReveal>
+      <ScrollReveal><GithubActivity /></ScrollReveal>
+      <ScrollReveal><FAQ /></ScrollReveal>
     </>
   );
 }

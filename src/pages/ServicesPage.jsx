@@ -4,6 +4,7 @@ import Toolkit from '../components/Toolkit.jsx';
 import PageIntro from './PageIntro.jsx';
 import './DedicatedPage.css';
 import './ServicesPage.css';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 
 const process = [
   { number: '01', title: 'DISCOVERY & SCOPE', detail: 'Clarify requirements, map user flows, and choose an architecture that fits the work.' },
@@ -22,9 +23,9 @@ function ServicesPage() {
         eyebrow="CAPABILITIES & OFFERINGS"
         title="END-TO-END DIGITAL ENGINEERING."
       />
-      <Services />
-      <Toolkit />
-      <section aria-labelledby="execution-process-heading" className="execution-process-section">
+      <ScrollReveal><Services /></ScrollReveal>
+      <ScrollReveal><Toolkit /></ScrollReveal>
+      <ScrollReveal><section aria-labelledby="execution-process-heading" className="execution-process-section">
         <div className="dedicated-page-section-heading">
           <p>FROM FIRST BRIEF TO RELEASE</p>
           <h2 id="execution-process-heading">A FOUR-STEP EXECUTION PROCESS.</h2>
@@ -38,7 +39,7 @@ function ServicesPage() {
             </motion.li>
           ))}
         </motion.ol>
-      </section>
+      </section></ScrollReveal>
     </>
   );
 }
